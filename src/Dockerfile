@@ -1,9 +1,10 @@
-FROM golang:latest
+FROM golang:1.22
 
-WORKDIR /
-
+WORKDIR /app
 COPY . .
 
-RUN go build Excalibur
+RUN go mod tidy
+RUN go build -o Excalibur .
 
-CMD [ "./Excalibur" ]
+EXPOSE 8080
+CMD ["./Excalibur"]
